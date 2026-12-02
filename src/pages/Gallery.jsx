@@ -20,7 +20,7 @@ const createCards = (images, locale) => {
       id: image.id,
       publicId: image.publicId,  // 传递 publicId，高清图在展开时才渲染
       thumbnail: getCloudinaryUrl(image.publicId, 'thumb'),
-      className: image.className || '',
+      aspect: image.aspect || 3 / 2,
       title,
       description,
     };

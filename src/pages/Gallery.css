@@ -30,6 +30,28 @@
 }
 
 /* ====================================
+   等高行排版：每张照片按宽高比分配宽度，
+   一行内高度一致并铺满容器宽度，不裁切
+   ==================================== */
+.gallery-justified {
+  --gallery-row-h: 220px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gallery-item {
+  flex: var(--ar) 1 calc(var(--ar) * var(--gallery-row-h));
+  aspect-ratio: var(--ar);
+}
+
+/* 最后一行照片不够时不强行拉伸铺满 */
+.gallery-justified::after {
+  content: '';
+  flex: 999 1 0;
+}
+
+/* ====================================
    Grid 容器
    ==================================== */
 .gallery-grid-container {
@@ -41,6 +63,11 @@
    响应式调整
    ==================================== */
 @media (max-width: 768px) {
+  .gallery-justified {
+    --gallery-row-h: 130px;
+    gap: 0.5rem;
+  }
+
   .gallery-tabs-container {
     flex-wrap: wrap;
     gap: 0.25rem;

@@ -7,7 +7,7 @@ import { getCloudinaryUrl } from '../data/galleryData';
 // 单个卡片组件 - 使用 React.memo 避免不必要的重渲染
 const GridCard = memo(({ card, isSelected, isLastSelected, onClick }) => {
   return (
-    <div className={cn(card.className, "relative")}>
+    <div className="gallery-item relative" style={{ '--ar': card.aspect }}>
       <motion.div
         onClick={onClick}
         className={cn(
@@ -59,7 +59,7 @@ export const LayoutGrid = ({ cards }) => {
   }, [selected]);
 
   return (
-    <div className="w-full h-auto p-10 grid grid-cols-1 md:grid-cols-5 auto-rows-[150px] max-w-[2100px] mx-auto gap-4 relative">
+    <div className="gallery-justified w-full h-auto py-6 relative">
       {cards.map((card) => (
         <GridCard
           key={card.id}
