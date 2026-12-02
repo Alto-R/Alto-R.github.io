@@ -75,6 +75,28 @@
   background-color: rgb(60, 60, 60);
 }
 
+/* --- 小屏手机：缩小图标，避免 7 个图标撑出横向滚动 ---
+   图标尺寸由 motion 写在内联样式里，这里需要 !important 覆盖 */
+@media (max-width: 480px) {
+  .dock {
+    gap: 0.25rem;
+    height: 52px;
+    padding: 0 0.5rem;
+    padding-bottom: 8px;
+    border-radius: 16px;
+  }
+
+  .dock-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .dock-icon-inner {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
 /* --- 无障碍：降低透明度偏好 --- */
 @media (prefers-reduced-transparency: reduce) {
   .dock {
