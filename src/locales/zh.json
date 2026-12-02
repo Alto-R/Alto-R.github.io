@@ -100,6 +100,17 @@
         }
       ]
     },
+    "academicService": {
+      "title": "学术服务",
+      "items": [
+        {
+          "date": "2026",
+          "title": "Nature Portfolio 期刊审稿人",
+          "institution": "Springer Nature",
+          "description": "受邀为 Nature 旗下期刊审阅稿件。"
+        }
+      ]
+    },
     "projects": {
       "title": "项目经历",
       "items": [

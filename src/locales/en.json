@@ -100,6 +100,17 @@
         }
       ]
     },
+    "academicService": {
+      "title": "Academic Service",
+      "items": [
+        {
+          "date": "2026",
+          "title": "Peer Reviewer, Nature Portfolio Journals",
+          "institution": "Springer Nature",
+          "description": "Invited to review manuscripts for Nature Portfolio journals."
+        }
+      ]
+    },
     "projects": {
       "title": "Project Experience",
       "items": [

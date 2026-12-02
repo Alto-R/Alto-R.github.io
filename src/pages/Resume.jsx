@@ -104,6 +104,7 @@ const Resume = () => {
   const honors = t('resume.honors.groups', { returnObjects: true });
   const publications = t('resume.publications.items', { returnObjects: true });
   const underReview = t('resume.underReview.items', { returnObjects: true });
+  const academicService = t('resume.academicService.items', { returnObjects: true });
   const projects = t('resume.projects.items', { returnObjects: true });
   const internship = t('resume.internship.items', { returnObjects: true });
   const activities = t('resume.activities.items', { returnObjects: true });
@@ -191,6 +192,25 @@ const Resume = () => {
             </BlurFade>
           </h2>
           {underReview.map((item, index) => (
+            <div className="resume-item" key={index}>
+              <div className="resume-date">{item.date}</div>
+              <div className="resume-content">
+                <h3>{item.title}</h3>
+                <p className="institution">{item.institution}</p>
+                <p className="description">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {/* Academic Service Section */}
+        <section className="resume-section">
+          <h2 className="section-title">
+            <BlurFade delay={0.23} inView>
+              {t('resume.academicService.title')}
+            </BlurFade>
+          </h2>
+          {academicService.map((item, index) => (
             <div className="resume-item" key={index}>
               <div className="resume-date">{item.date}</div>
               <div className="resume-content">
