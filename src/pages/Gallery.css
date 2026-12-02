@@ -1,13 +1,6 @@
 /* Gallery 页面样式 */
 
 /* ====================================
-   Gallery 特定内容容器
-   ==================================== */
-.gallery-content {
-  max-width: 1200px;
-}
-
-/* ====================================
    Tabs 组件样式定制
    ==================================== */
 .gallery-tabs-container {
@@ -48,10 +41,6 @@
    响应式调整
    ==================================== */
 @media (max-width: 768px) {
-  .gallery-content {
-    max-width: 100%;
-  }
-
   .gallery-tabs-container {
     flex-wrap: wrap;
     gap: 0.25rem;

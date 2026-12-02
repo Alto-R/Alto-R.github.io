@@ -162,11 +162,14 @@ h1 {
   min-height: 100vh;
   width: 100%;
   box-sizing: border-box;
+  /* 左侧给导航时间线留位置，右侧对称留白让内容保持居中 */
+  padding-left: 150px;
+  padding-right: 150px;
   /* 不设置 z-index，避免创建层叠上下文 */
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -263,6 +266,22 @@ h1 {
   justify-content: center;
   border: 1px dashed rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.18);
+}
+
+/* 宽屏两篇一行，卡片内改为配图在文字下方 */
+@media (min-width: 1101px) {
+  .publications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pub-card {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pub-card-aside {
+    width: 100%;
+  }
 }
 
 .pub-card:hover {
@@ -462,28 +481,9 @@ h1 {
   margin-bottom: 3rem;
 }
 
-/* About 页面 Lanyard 容器 */
+/* About 页面容器 */
 .about-page {
   position: relative;
-}
-
-.lanyard-container {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 25%;
-  height: 100vh;
-  z-index: 10;
-  pointer-events: none; /* 默认不拦截点击 */
-}
-
-.lanyard-container.visible {
-  pointer-events: auto; /* 显示时才拦截点击 */
-}
-
-.lanyard-canvas-wrapper {
-  width: 100%;
-  height: 100%;
 }
 
 /* About 页面照片布局 */
@@ -604,10 +604,11 @@ h1 {
    移动端响应式样式
    ========================= */
 
-/* --- 中等屏幕隐藏 Lanyard (1650px 及以下) --- */
-@media (max-width: 1650px) {
-  .lanyard-container {
-    display: none;
+/* --- 导航时间线隐藏文字 (1300px 及以下)，只需给圆点留位置 --- */
+@media (max-width: 1300px) {
+  .page-container {
+    padding-left: 56px;
+    padding-right: 56px;
   }
 }
 
@@ -664,6 +665,8 @@ h1 {
   /* 页面容器 */
   .page-container {
     padding-top: 80px; /* 从 100px 减小 */
+    padding-left: 0; /* 时间线的位置由 content-wrapper 左内边距预留 */
+    padding-right: 0;
   }
 
   .content-wrapper {

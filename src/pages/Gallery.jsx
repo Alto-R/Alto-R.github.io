@@ -46,7 +46,7 @@ const Gallery = () => {
 
   return (
     <div className="page-container">
-      <div className="content-wrapper gallery-content">
+      <div className="content-wrapper">
         <h1 className="page-title">
           <BlurFade delay={0.1} inView>
             {t('gallery.title')}

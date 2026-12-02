@@ -9,7 +9,6 @@ import Gallery from './pages/Gallery';
 import About from './pages/About';
 import NavigationTimeline from './components/NavigationTimeline';
 import PillNav from './components/PillNav';
-import Lanyard from './components/Lanyard/Lanyard';
 import ClickSpark from './components/ClickSpark';
 import './App.css';
 
@@ -106,13 +105,6 @@ function App() {
           </div>
         }
       />
-
-      {/* 右侧 Lanyard 卡片 - 从 Resume 页面开始显示 */}
-      <div className={`lanyard-container ${currentSection >= 1 ? 'visible' : ''}`}>
-        {currentSection >= 1 && (
-          <Lanyard position={[0, 0, 18]} gravity={[0, -40, 0]} fov={20} />
-        )}
-      </div>
 
       {/* 滚动容器 */}
       <div className="scroll-container">
