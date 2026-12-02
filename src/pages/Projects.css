@@ -3,6 +3,8 @@
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
@@ -55,6 +57,7 @@
 
 .video-wrapper {
   position: relative;
+  margin-top: auto; /* 同一行的视频贴底对齐 */
   border-radius: 0.75rem;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.3);
