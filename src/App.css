@@ -176,7 +176,7 @@ h1 {
 
 /* 页面标题和小节标题靠左，标题下面的具体内容右缩进一段 */
 .content-wrapper {
-  --content-indent: clamp(2rem, 4.5vw, 5.5rem);
+  --content-indent: clamp(2.5rem, 6vw, 7.5rem);
 }
 
 .content-wrapper > :not(.page-title):not(.resume-section),
