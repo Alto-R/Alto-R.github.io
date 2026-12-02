@@ -174,15 +174,17 @@ h1 {
   padding: 0 2rem;
 }
 
-/* 页面标题和小节标题靠左，标题下面的具体内容右缩进一段 */
+/* 页面标题和小节标题靠左，标题下面的具体内容右缩进一段。
+   右侧也多留出同样的距离，让内容在屏幕上左右对称，只有标题向左凸出 */
 .content-wrapper {
   --content-indent: clamp(2.5rem, 6vw, 7.5rem);
+  padding-right: calc(2rem + var(--content-indent));
 }
 
 .content-wrapper > :not(.page-title):not(.resume-section),
 .resume-section > :not(.section-title) {
   margin-left: var(--content-indent);
-  width: auto; /* 覆盖 w-full，宽度减去缩进，右边缘与标题对齐 */
+  width: auto; /* 覆盖 w-full，宽度减去缩进 */
 }
 
 .page-title {
@@ -280,7 +282,7 @@ h1 {
 }
 
 /* 宽屏两篇一行，卡片内改为配图在文字下方 */
-@media (min-width: 1101px) {
+@media (min-width: 1201px) {
   .publications-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
